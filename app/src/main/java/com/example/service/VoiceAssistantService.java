@@ -134,6 +134,24 @@ public class VoiceAssistantService extends Service {
         updateState(AssistantState.LOADING_MODEL, "");
         modelManager.loadModelAsync(this, new VoskModelManager.LoadCallback() {
             @Override
+            public void onDownloadProgress(long downloadedBytes, long totalBytes) {
+                long downloadedMb = downloadedBytes / (1024L * 1024L);
+                String progressText;
+                if (totalBytes > 0L) {
+                    int percent = (int) Math.min(100L, (downloadedBytes * 100L) / totalBytes);
+                    progressText = "Descargando modelo de voz en español: " + percent + "% (" + downloadedMb + " MB)";
+                } else {
+                    progressText = "Descargando modelo de voz en español: " + downloadedMb + " MB";
+                }
+                mainHandler.post(() -> {
+                    if (currentState == AssistantState.LOADING_MODEL) {
+                        updateState(AssistantState.LOADING_MODEL, progressText);
+                        updateNotification(progressText);
+                    }
+                });
+            }
+
+            @Override
             public void onModelReady(org.vosk.Model model) {
                 mainHandler.post(() -> startWakeWordListening());
             }
