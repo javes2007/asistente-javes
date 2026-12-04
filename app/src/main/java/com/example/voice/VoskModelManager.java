@@ -44,6 +44,8 @@ public class VoskModelManager {
     public interface LoadCallback {
         void onModelReady(Model model);
         void onModelMissingOrError(String reason);
+        default void onDownloadProgress(long downloadedBytes, long totalBytes) { }
+
     }
 
     private final ExecutorService loaderExecutor = Executors.newSingleThreadExecutor();
@@ -122,7 +124,7 @@ public class VoskModelManager {
             if (archive.exists() && !archive.delete()) {
                 throw new IOException("No se pudo limpiar una descarga anterior del modelo.");
             }
-            downloadModel(archive);
+            downloadModel(archive, this::notifyDownloadProgress);
         }
 
         File stagingDirectory = new File(context.getFilesDir(), MODEL_NAME + ".installing");
@@ -152,7 +154,25 @@ public class VoskModelManager {
         return modelDirectory;
     }
 
-    private void downloadModel(File destination) throws Exception {
+    private interface ProgressListener {
+        void onProgress(long downloadedBytes, long totalBytes);
+    }
+
+    private void notifyDownloadProgress(long downloadedBytes, long totalBytes) {
+        List<LoadCallback> callbacks;
+        synchronized (this) {
+            callbacks = new ArrayList<>(pendingCallbacks);
+        }
+        for (LoadCallback callback : callbacks) {
+            try {
+                callback.onDownloadProgress(downloadedBytes, totalBytes);
+            } catch (RuntimeException e) {
+                Log.w(TAG, "No se pudo notificar el progreso de descarga", e);
+            }
+        }
+    }
+
+    private void downloadModel(File destination, ProgressListener progressListener) throws Exception {
         File partial = new File(destination.getParentFile(), destination.getName() + ".part");
         HttpURLConnection connection = null;
         try {
@@ -176,6 +196,7 @@ public class VoskModelManager {
             }
 
             long total = 0L;
+            long lastReported = 0L;
             try (InputStream input = new BufferedInputStream(connection.getInputStream());
                  BufferedOutputStream output = new BufferedOutputStream(new FileOutputStream(partial))) {
                 byte[] buffer = new byte[16 * 1024];
@@ -186,8 +207,13 @@ public class VoskModelManager {
                         throw new IOException("La descarga del modelo superó el tamaño permitido.");
                     }
                     output.write(buffer, 0, count);
+                    if (total - lastReported >= 1024L * 1024L) {
+                        progressListener.onProgress(total, contentLength);
+                        lastReported = total;
+                    }
                 }
                 output.flush();
+                progressListener.onProgress(total, contentLength);
             }
 
             if (total < 1024L * 1024L) {
