@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.BlackVoice" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">@color/bv_cyan_primary</item>
+        <item name="colorOnPrimary">@color/bv_text_on_accent</item>
+        <item name="colorPrimaryContainer">@color/bv_cyan_container</item>
+        <item name="colorOnPrimaryContainer">@color/bv_cyan_primary</item>
+        <item name="colorSecondary">@color/bv_indigo_secondary</item>
+        <item name="android:colorBackground">@color/bv_bg_obsidian</item>
+        <item name="colorSurface">@color/bv_surface_card</item>
+        <item name="colorOnSurface">@color/bv_text_primary</item>
+        <item name="colorOnSurfaceVariant">@color/bv_text_secondary</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+    </style>
+</resources>

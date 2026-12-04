@@ -1,0 +1,10 @@
+{
+  "name": "Black Voice",
+  "description": "Asistente de voz offline gratuito estilo Siri en Java para Android 13, con palabra de activación Oye Black, reconocimiento Vosk en español y TextToSpeech.",
+  "requestFramePermissions": [
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

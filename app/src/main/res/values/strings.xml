@@ -1,0 +1,75 @@
+<resources>
+    <string name="app_name">Black Voice</string>
+    <string name="subtitle_offline">Asistente Offline · Helio G37 Ready</string>
+
+    <!-- Estado del servicio -->
+    <string name="status_idle">Asistente detenido</string>
+    <string name="status_loading_model">Cargando modelo Vosk en español…</string>
+    <string name="status_listening_wake">Escuchando "Oye Black"…</string>
+    <string name="status_listening_command">Escuchando comando (5 s)…</string>
+    <string name="status_executing">Ejecutando y respondiendo…</string>
+    <string name="status_model_missing">Falta vosk-model-small-es en assets</string>
+
+    <!-- Botones y controles -->
+    <string name="btn_start_service">Iniciar escucha 24/7</string>
+    <string name="btn_stop_service">Detener servicio</string>
+    <string name="btn_test_command">Simular "Oye Black"</string>
+    <string name="btn_save_key">Guardar AccessKey</string>
+    <string name="btn_flashlight_toggle">Alternar linterna</string>
+    <string name="btn_wake_screen">Probar despertar pantalla</string>
+
+    <!-- Configuración Picovoice -->
+    <string name="section_picovoice_title">Palabra de activación: "Oye Black"</string>
+    <string name="hint_picovoice_key">Pega tu Picovoice AccessKey gratuito aquí</string>
+    <string name="label_engine_mode">Motor activo:</string>
+    <string name="engine_porcupine">Porcupine (.ppn) · Ultra bajo consumo</string>
+    <string name="engine_vosk_grammar">Vosk Gramática Limitada (Fallback gratuito)</string>
+    <string name="engine_none">Sin modelo cargado en assets</string>
+
+    <!-- Notificación permanente -->
+    <string name="notif_channel_name">Asistente de Voz Black</string>
+    <string name="notif_channel_desc">Escucha offline en segundo plano con bajo consumo de RAM y batería</string>
+    <string name="notif_title">Black Voice activo (Offline)</string>
+    <string name="notif_body_wake">Di "Oye Black" para dar un comando</string>
+    <string name="notif_body_command">Escuchando comando por 5 segundos…</string>
+    <string name="notif_action_listen">Escuchar ahora</string>
+    <string name="notif_action_stop">Detener</string>
+
+    <!-- Permisos -->
+    <string name="perm_rationale">Se requiere permiso de micrófono y notificaciones para escuchar "Oye Black" en segundo plano.</string>
+    <string name="perm_grant_button">Conceder permisos</string>
+
+    <!-- Accesibilidad -->
+    <string name="accessibility_service_label">Black Voice Control</string>
+    <string name="accessibility_service_description">Permite que Black Voice navegue atrás, vaya al inicio, abra notificaciones y toque elementos en pantalla por voz sin conexión.</string>
+    <string name="section_accessibility_title">Control de pantalla (Accesibilidad)</string>
+    <string name="accessibility_status_active">Estado: Servicio de Accesibilidad ACTIVO</string>
+    <string name="accessibility_status_inactive">Estado: Inactivo · Toca abajo para activarlo</string>
+    <string name="btn_open_accessibility_settings">Activar Accesibilidad en Ajustes</string>
+
+    <!-- Comandos y guía -->
+    <string name="section_commands_title">Comandos offline disponibles</string>
+    <string name="cmd_screen_title">"Enciende la pantalla"</string>
+    <string name="cmd_screen_desc">Despierta la pantalla usando PowerManager WakeLock con ACQUIRE_CAUSES_WAKEUP.</string>
+    <string name="cmd_torch_on_title">"Linterna on" / "Enciende la linterna"</string>
+    <string name="cmd_torch_on_desc">Activa el flash LED trasero mediante CameraManager.setTorchMode.</string>
+    <string name="cmd_torch_off_title">"Linterna off" / "Apaga la linterna"</string>
+    <string name="cmd_torch_off_desc">Apaga el flash LED trasero de inmediato.</string>
+    <string name="cmd_open_app_title">"Abre [nombre de app]"</string>
+    <string name="cmd_open_app_desc">Busca la aplicación instalada en PackageManager y la abre al instante.</string>
+    <string name="cmd_volume_title">"Sube el volumen" / "Baja el volumen"</string>
+    <string name="cmd_volume_desc">Ajusta el volumen multimedia usando AudioManager.</string>
+    <string name="cmd_nav_title">"Ve atrás" / "Ve a inicio" / "Abre notificaciones"</string>
+    <string name="cmd_nav_desc">Ejecuta acciones globales mediante BlackAccessibilityService.</string>
+    <string name="cmd_tap_title">"Toca [texto]"</string>
+    <string name="cmd_tap_desc">Busca nodos visibles en pantalla por texto o descripción y hace clic.</string>
+    <string name="cmd_time_title">"Qué hora es" / "Dime la hora"</string>
+    <string name="cmd_time_desc">Responde la hora local con TextToSpeech sin internet.</string>
+    <string name="cmd_battery_title">"Nivel de batería"</string>
+    <string name="cmd_battery_desc">Lee el porcentaje actual de batería en español.</string>
+
+    <string name="section_assets_title">Instalación de modelos offline (assets/)</string>
+    <string name="assets_guide_body">1. Descarga vosk-model-small-es-0.42.zip desde alphacephei.com/vosk/models\n2. Descomprime y copia la carpeta como:\n   app/src/main/assets/vosk-model-small-es/\n3. (Opcional Porcupine) Crea "Oye Black" en console.picovoice.ai y copia:\n   app/src/main/assets/porcupine/oye_black_es_android.ppn\n   app/src/main/assets/porcupine/porcupine_params_es.pv</string>
+    <string name="last_transcript_label">Última transcripción:</string>
+    <string name="last_transcript_empty">Esperando comando de voz…</string>
+</resources>
